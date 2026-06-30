@@ -53,18 +53,28 @@ npm start
 
 ### 使用方式
 
-1. **项目初始化与架构设计**：向 Claude 描述需求（Next.js App Router + i18n + 多区块落地页），Claude 生成了完整的项目架构、文件结构和组件拆分方案。我确认了技术选型无误后开始实现。
+1. 项目初始化与架构设计：向 Claude 描述需求（Next.js App Router + i18n + 多区块落地页），Claude 生成了完整的项目架构、文件结构和组件拆分方案。我确认了技术选型无误后开始实现。
 
-2. **字典内容生成**：向 Claude 描述了产品定位（全能型 AI 平台），要求生成丰富的中英文内容。Claude 生成了包含 Hero、能力、场景、特性、FAQ 等 10+ 区块的完整字典数据。**我自己做了以下调整**：
+2. 字典内容生成：向 Claude 描述了产品定位（全能型 AI 平台），要求生成丰富的中英文内容。Claude 生成了包含 Hero、能力、场景、特性、FAQ 等 10+ 区块的完整字典数据。
+
+
+
+   我自己做了以下调整：
    - 产品名称从 Claude 建议的若干候选中选定「智语 AI / Lumina AI」
    - 价格方案的数字做了调整（99 元/月 → 更合理的定价）
    - 用户评价中的人物身份和场景描述增加了多样性
 
-3. **组件实现**：Claude 逐个生成了 12 个组件的代码，包括 Navbar、Hero、CoreCapabilities、UseCases、Features、HowItWorks、DataComparison、Testimonials、Pricing、FAQ、Footer、ScrollReveal。**我的判断与修改**：
+
+3. **组件实现**：Claude 逐个生成了 12 个组件的代码，包括 Navbar、Hero、CoreCapabilities、UseCases、Features、HowItWorks、DataComparison、Testimonials、Pricing、FAQ、Footer、ScrollReveal。
+      
+      
+      我的判断与修改：
    - ScrollReveal 组件从使用 framer-motion（增加 30KB+ 包体积）改为基于 IntersectionObserver + CSS transition 的轻量实现（零依赖）
    - Navbar 的语言切换逻辑调整为实现语言切换时立即生效
    - 暗色模式的无闪烁方案采用 `dangerouslySetInnerHTML` 注入阻塞脚本，确保页面首次加载无闪烁
    - Pricing 组件的 `dict.lang` 引用修正为通过 `lang` prop 传递
+
+
 
 4. **SEO 与性能优化**：Claude 生成了 layout 中的 metadata（OG、Twitter Card、alternate languages）和页面中的 JSON-LD 结构化数据。**我确认了**：
    - `generateStaticParams` 用于 SSG 预渲染中英文两个页面
@@ -73,7 +83,9 @@ npm start
 
 5. **Tailwind CSS v4 适配**：Next.js 16 默认使用 Tailwind CSS v4，配置方式从 `tailwind.config.ts` 变为 CSS-first 的 `@theme` 块。Claude 正确生成了 v4 兼容的主题配置和自定义动画 keyframes。
 
-6. **调试与修复**：构建过程中出现的类型错误和引用错误，我向 Claude 提供了错误信息，Claude 定位并修复了问题。
+
+
+6. 调试与修复：构建过程中出现的类型错误和引用错误，我向 Claude 提供了错误信息，Claude 定位并修复了问题。
 
 ### 关于 AI 驾驭的思考
 
@@ -81,12 +93,6 @@ npm start
 - **需要人判断**：技术选型取舍（framer-motion vs 自实现动画）、产品内容决策（命名、定价）、性能优化策略、代码审查与类型安全验证。
 - **这次实践的核心不是"让 AI 写代码"，而是"用 AI 加速实现，人做架构决策和质量把控"。**
 
-## 部署到 Vercel
-
-1. 将项目推送到 GitHub 仓库
-2. 在 [Vercel](https://vercel.com) 导入该仓库
-3. 框架会自动识别为 Next.js，无需额外配置
-4. 部署完成后将域名更新到本 README 的「线上地址」部分
 
 ## 项目结构
 
